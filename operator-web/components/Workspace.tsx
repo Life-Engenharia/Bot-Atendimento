@@ -238,7 +238,7 @@ export function Workspace(p: WorkspaceProps) {
                 <img
                   src={p.attachmentUrls[a.id]}
                   alt={a.fileName}
-                  style={{ maxWidth: '100%', borderRadius: 8, cursor: 'zoom-in' }}
+                  className="attachment-inline-preview"
                   onClick={() => p.onLightbox(a, p.attachmentUrls[a.id])}
                 />
               )}

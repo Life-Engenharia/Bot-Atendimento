@@ -1,4 +1,4 @@
-const PLOOMES_API_URL = 'https://public-api2.ploomes.com';
+ const PLOOMES_API_URL = 'https://public-api2.ploomes.com';
 
 export type PloomesAccount = {
   Id: number;
@@ -33,7 +33,7 @@ export type CommercialLeadForPloomes = {
 export type PloomesSyncResult = {
   contactId: number;
   dealId: number;
-  pipelineId: number;
+  pipelineId: number; 
 };
 
 export type PloomesMetrics = {

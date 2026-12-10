@@ -1,4 +1,4 @@
-import Fastify, { type FastifyInstance } from 'fastify';
+ import Fastify, { type FastifyInstance } from 'fastify';
 import { resolve } from 'node:path';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';

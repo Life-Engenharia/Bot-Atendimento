@@ -1370,6 +1370,16 @@ button {
   background: var(--c-surface)
 }
 
+.attachment-inline-preview {
+  display: block;
+  width: auto;
+  max-width: min(100%, 420px);
+  max-height: 180px;
+  object-fit: contain;
+  border-radius: 8px;
+  cursor: zoom-in
+}
+
 .app .messages {
   flex: 1;
   min-height: 0;
