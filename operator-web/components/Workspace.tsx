@@ -233,17 +233,23 @@ export function Workspace(p: WorkspaceProps) {
         <div className="ctx" aria-label="Anexos da conversa">
           {s.attachments.map((a) => (
             <div key={a.id}>
-              {p.attachmentUrls[a.id] && isImage(a) && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={p.attachmentUrls[a.id]}
-                  alt={a.fileName}
-                  className="attachment-inline-preview"
-                  onClick={() => p.onLightbox(a, p.attachmentUrls[a.id])}
-                />
-              )}
-              <button type="button" className="att" disabled={a.status !== 'stored'} onClick={() => p.onOpenAttachment(a)}>
-                <span className="ph" aria-hidden="true" />
+              <button
+                type="button"
+                className="att"
+                disabled={a.status !== 'stored'}
+                title={isImage(a) ? 'Ampliar imagem' : 'Abrir anexo'}
+                onClick={() => {
+                  const url = p.attachmentUrls[a.id];
+                  if (isImage(a) && url) p.onLightbox(a, url);
+                  else p.onOpenAttachment(a);
+                }}
+              >
+                {p.attachmentUrls[a.id] && isImage(a) ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img className="att-preview" src={p.attachmentUrls[a.id]} alt="" />
+                ) : (
+                  <span className="ph" aria-hidden="true" />
+                )}
                 <span>
                   <b>{a.fileName}</b>
                   <br />
